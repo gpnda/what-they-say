@@ -6,7 +6,6 @@
 | Выложить на сервер (FTP) | [DEPLOY_CHECKLIST.md](DEPLOY_CHECKLIST.md) |
 | Админ-панель: импорт CSV, управление отзывами, статистика | [admin/README.md](admin/README.md) |
 | Пример CSV для импорта | [admin/example.csv](admin/example.csv) |
-| Скрипт тестирования импорта | [admin/test-import.sh](admin/test-import.sh) |
 
 ## Локальный запуск
 
