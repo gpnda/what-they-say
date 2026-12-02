@@ -73,15 +73,18 @@ class ReviewManager
      * @param bool $visibleOnly Только видимые отзывы
      * @param int|null $limit Количество записей (null = без ограничений)
      * @param int $offset Смещение
+     * @param bool $hiddenOnly Только скрытые отзывы
      * @return array
      */
-    public function getByProjectId($projectId, $visibleOnly = false, $limit = null, $offset = 0)
+    public function getByProjectId($projectId, $visibleOnly = false, $limit = null, $offset = 0, $hiddenOnly = false)
     {
         $sql = "SELECT * FROM reviews WHERE project_id = ?";
         $params = [$projectId];
 
         if ($visibleOnly) {
             $sql .= " AND visible = 1";
+        } elseif ($hiddenOnly) {
+            $sql .= " AND visible = 0";
         }
 
         $sql .= " ORDER BY date DESC";
@@ -97,15 +100,18 @@ class ReviewManager
      * Получает общее количество отзывов проекта
      * @param int $projectId ID проекта
      * @param bool $visibleOnly Только видимые отзывы
+     * @param bool $hiddenOnly Только скрытые отзывы
      * @return int
      */
-    public function getTotalCountByProjectId($projectId, $visibleOnly = false)
+    public function getTotalCountByProjectId($projectId, $visibleOnly = false, $hiddenOnly = false)
     {
         $sql = "SELECT COUNT(*) as count FROM reviews WHERE project_id = ?";
         $params = [$projectId];
 
         if ($visibleOnly) {
             $sql .= " AND visible = 1";
+        } elseif ($hiddenOnly) {
+            $sql .= " AND visible = 0";
         }
 
         $result = $this->db->fetch($sql, $params);

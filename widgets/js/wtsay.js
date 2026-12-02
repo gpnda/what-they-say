@@ -308,10 +308,9 @@
 
     // Pixel-perfect HTML шаблон для одного отзыва
     function getReviewHTML(item) {
-      // Форматирование даты и времени
+      // Дата без времени: при импорте время обнуляется до 00:00:00
       const dateObj = new Date(item.date);
       const dateValue = dateObj.toLocaleDateString('ru-RU');
-      const timeValue = dateObj.toLocaleTimeString('ru-RU');
       
       return `
         <div class="wtsay-item-head">
@@ -330,7 +329,7 @@
             </div>
           </div>
           <div class="wtsay-date">
-            <span class="wtsay-date-value">${dateValue}</span><span class="wtsay-date-separator">, </span><span class="wtsay-date-time">${timeValue}</span>
+            <span class="wtsay-date-value">${dateValue}</span>
           </div>
         </div>
         <div class="wtsay-item-text">

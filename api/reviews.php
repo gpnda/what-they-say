@@ -22,7 +22,10 @@ try {
     }
 
     // Получаем параметры из GET
-    $visibleOnly = isset($_GET['visible']) ? (bool)$_GET['visible'] : true;
+    // visible: по умолчанию/1 — только видимые, 0 — только скрытые, all — все
+    $visibility = $_GET['visible'] ?? '1';
+    $visibleOnly = $visibility === '1' || $visibility === 'true';
+    $hiddenOnly = $visibility === '0';
     $page = isset($_GET['page']) ? max(1, (int)$_GET['page']) : 1;
     $perPage = isset($_GET['per_page']) ? max(1, min(100, (int)$_GET['per_page'])) : 10;
     $offset = ($page - 1) * $perPage;
@@ -46,11 +49,11 @@ try {
 
         if ($project) {
             // Получаем общее количество отзывов
-            $totalCount = $reviewManager->getTotalCountByProjectId($project['id'], $visibleOnly);
+            $totalCount = $reviewManager->getTotalCountByProjectId($project['id'], $visibleOnly, $hiddenOnly);
             $totalPages = ceil($totalCount / $perPage);
             
             // Получаем отзывы проекта с пагинацией
-            $reviews = $reviewManager->getByProjectId($project['id'], $visibleOnly, $perPage, $offset);
+            $reviews = $reviewManager->getByProjectId($project['id'], $visibleOnly, $perPage, $offset, $hiddenOnly);
 
             // Преобразуем данные в формат, совместимый с wtsay.js
             foreach ($reviews as $review) {

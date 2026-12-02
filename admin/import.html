@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Импорт отзывов - WTSay Admin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 0.95rem;
+        }
+
+        input[type="number"],
+        input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+        }
+
+        input[type="number"]:focus,
+        input[type="file"]:focus {
+            outline: none;
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        input[type="file"] {
+            padding: 12px;
+            cursor: pointer;
+        }
+
+        .file-info {
+            margin-top: 8px;
+            padding: 10px;
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-import {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-import:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-import:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-reset {
+            background: #ecf0f1;
+            color: #2c3e50;
+        }
+
+        .btn-reset:hover {
+            background: #bdc3c7;
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .status.success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            display: block;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            display: block;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            color: #0c5460;
+            display: block;
+        }
+
+        .status.warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            display: block;
+        }
+
+        .status-title {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #ecf0f1;
+            border-radius: 4px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .example {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        .example-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+
+        .example-code {
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            font-size: 0.8rem;
+            margin-top: 8px;
+        }
+
+        .back-link {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📥 Импорт отзывов</h1>
+        <p class="subtitle">Загрузите CSV файл с новыми отзывами</p>
+
+        <form id="importForm">
+            <div class="form-group">
+                <label for="projectId">ID проекта *</label>
+                <input type="number" id="projectId" name="projectId" min="1" required placeholder="Например: 1">
+                <div class="file-info">ID проекта из таблицы projects в БД</div>
+            </div>
+
+            <div class="form-group">
+                <label for="csvFile">CSV файл *</label>
+                <input type="file" id="csvFile" name="csvFile" accept=".csv" required>
+                <div class="file-info">
+                    Максимальный размер: 10 MB<br>
+                    Колонки: project_id, source, date, reviewer_name, reviewer_avatar, text, rating<br>
+                    Дата: ДД.ММ.ГГГГ, например 07.03.2026. Другие форматы не принимаются
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn-import">Импортировать</button>
+                <button type="reset" class="btn-reset">Очистить</button>
+            </div>
+
+            <div id="status" class="status"></div>
+            <div class="progress-bar" style="display: none;">
+                <div class="progress-fill"></div>
+            </div>
+        </form>
+
+        <div class="example">
+            <div class="example-title">📋 Формат CSV файла:</div>
+            <div class="example-code">
+project_id,source,date,reviewer_name,reviewer_avatar,text,rating<br>
+1,ozon,15.11.2024,Иван Петров,https://example.com/avatar1.jpg,Отличный товар!,5<br>
+1,wildberries,14.11.2024,Мария Сидорова,,Хороший качеством,4<br>
+1,yandex,13.11.2024,Петр Иванов,https://example.com/avatar3.jpg,Норм,3
+            </div>
+        </div>
+
+        <div class="back-link">
+            <a href="../">← Вернуться на главную</a>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('importForm');
+        const statusDiv = document.getElementById('status');
+        const projectIdInput = document.getElementById('projectId');
+        const csvFileInput = document.getElementById('csvFile');
+        const progressBar = document.querySelector('.progress-bar');
+        const progressFill = document.querySelector('.progress-fill');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const projectId = projectIdInput.value.trim();
+            const csvFile = csvFileInput.files[0];
+
+            if (!projectId || !csvFile) {
+                showStatus('error', 'Ошибка', 'Пожалуйста, заполните все поля');
+                return;
+            }
+
+            if (csvFile.size > 10 * 1024 * 1024) {
+                showStatus('error', 'Ошибка', 'Размер файла превышает 10 MB');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('project_id', projectId);
+            formData.append('csvFile', csvFile);
+
+            try {
+                form.querySelector('.btn-import').disabled = true;
+                progressBar.style.display = 'block';
+                showStatus('info', 'Загрузка...', 'Идёт импорт данных...');
+
+                const response = await fetch('../api/import-reviews.php', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showStatus(
+                        'success',
+                        '✓ Успешно!',
+                        `Импортировано ${data.imported} отзывов из ${data.total}`
+                    );
+                    form.reset();
+                    progressFill.style.width = '100%';
+                } else {
+                    showStatus(
+                        'error',
+                        '✗ Ошибка при импорте',
+                        data.message + (data.error_line ? ` (строка ${data.error_line})` : '')
+                    );
+                    if (data.error_details) {
+                        console.error('Детали ошибки:', data.error_details);
+                    }
+                    progressFill.style.width = '0%';
+                }
+            } catch (error) {
+                showStatus('error', '✗ Ошибка сети', error.message);
+                progressFill.style.width = '0%';
+            } finally {
+                form.querySelector('.btn-import').disabled = false;
+            }
+        });
+
+        function showStatus(type, title, message) {
+            statusDiv.className = `status ${type}`;
+            statusDiv.innerHTML = `
+                <div class="status-title">${title}</div>
+                <div>${message}</div>
+            `;
+            statusDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+project_id,source,date,reviewer_name,reviewer_avatar,text,rating
+1,ozon,15.11.2024,Иван Петров,https://example.com/avatar1.jpg,Отличный товар! Быстрая доставка,5
+1,ozon,14.11.2024,Мария Сидорова,,Хороший качество товара,4
+1,ozon,13.11.2024,Петр Иванов,https://example.com/avatar3.jpg,Норм,3
+1,wildberries,12.11.2024,Анна Смирнова,,Товар пришел в поврежденном виде,2
+1,wildberries,11.11.2024,Дмитрий Волков,https://example.com/avatar5.jpg,Не соответствует описанию,1
+1,yandex,10.11.2024,Елена Козлова,,Прекрасный сервис и товар,5
+1,yandex,09.11.2024,Сергей Новиков,https://example.com/avatar7.jpg,Все понравилось,5
+1,avito,08.11.2024,Виктория Соколова,,Оплатили но товар не пришел,1
+1,avito,07.11.2024,Максим Федоров,https://example.com/avatar9.jpg,Хороший продавец честный человек,4
